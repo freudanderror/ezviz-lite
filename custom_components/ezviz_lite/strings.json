@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EZVIZ Open Platform",
+        "description": "Find AppKey and AppSecret on open.ezviz.com under “My Application”. The region must match your developer account.",
+        "data": {
+          "region": "Region",
+          "app_key": "AppKey",
+          "app_secret": "AppSecret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "AppKey/AppSecret rejected – check them and the region.",
+      "cannot_connect": "Cannot reach EZVIZ."
+    },
+    "abort": {
+      "already_configured": "This AppKey is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Verification code",
+        "description": "Store the verification code (or your own encryption password from the EZVIZ app) for a camera. Leave empty to delete it. ✓ = code stored.",
+        "data": {
+          "serial": "Camera",
+          "code": "Code",
+          "allow_users": "Live view for non-administrators too"
+        },
+        "data_description": {
+          "allow_users": "Hands every Home Assistant user the EZVIZ token on start (valid up to 7 days, for every camera of the account). Only enable if you trust all users.",
+          "serial": "Leave empty to only change the switch."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not list cameras – type the serial."
+    }
+  },
+  "selector": {
+    "region": {
+      "options": {
+        "eu": "Europe",
+        "us": "North America",
+        "sa": "South America",
+        "sgp": "Asia (Singapore)",
+        "india": "India",
+        "vn": "Vietnam",
+        "cn": "China"
+      }
+    }
+  }
+}

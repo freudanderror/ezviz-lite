@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EZVIZ Open Platform",
+        "description": "AppKey und AppSecret findest du auf open.ezviz.com unter „My Application“. Die Region muss zu deinem Entwicklerkonto passen.",
+        "data": {
+          "region": "Region",
+          "app_key": "AppKey",
+          "app_secret": "AppSecret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "AppKey/AppSecret abgelehnt – Werte und Region prüfen.",
+      "cannot_connect": "EZVIZ ist nicht erreichbar."
+    },
+    "abort": {
+      "already_configured": "Dieser AppKey ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Verifizierungscode",
+        "description": "Code bzw. eigenes Verschlüsselungspasswort aus der EZVIZ-App für eine Kamera speichern. Leer lassen löscht den gespeicherten Code. ✓ = Code vorhanden.",
+        "data": {
+          "serial": "Kamera",
+          "code": "Code",
+          "allow_users": "Livebild auch für Nicht-Administratoren"
+        },
+        "data_description": {
+          "allow_users": "Gibt jedem Home-Assistant-Benutzer beim Start das EZVIZ-Token (bis zu 7 Tage gültig, für alle Kameras des Kontos). Nur einschalten, wenn du allen Benutzern vertraust.",
+          "serial": "Leer lassen, um nur den Schalter zu ändern."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kameraliste nicht abrufbar – Seriennummer von Hand eingeben."
+    }
+  },
+  "selector": {
+    "region": {
+      "options": {
+        "eu": "Europa",
+        "us": "Nordamerika",
+        "sa": "Südamerika",
+        "sgp": "Asien (Singapur)",
+        "india": "Indien",
+        "vn": "Vietnam",
+        "cn": "China"
+      }
+    }
+  }
+}

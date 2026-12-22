@@ -1,0 +1,13 @@
+{
+  "domain": "ezviz_lite",
+  "name": "EZVIZ Lite",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "websocket_api"],
+  "documentation": "https://github.com/freudanderror/ezviz-lite",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/freudanderror/ezviz-lite/issues",
+  "requirements": [],
+  "version": "0.3.0"
+}

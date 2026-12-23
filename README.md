@@ -98,3 +98,9 @@ Die Karte startet nur bei einem **neuen** Wechsel in den Auslösezustand, nicht 
 pip install pytest-homeassistant-custom-component home-assistant-frontend
 pytest tests
 ```
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE). Hinweise zu übernommenem Code und zum mitgelieferten Webplayer stehen in [NOTICE.md](NOTICE.md).
+
+Inoffizielles Projekt, nicht mit EZVIZ verbunden. EZVIZ ist eine Marke des jeweiligen Inhabers.

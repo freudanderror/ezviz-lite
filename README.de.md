@@ -4,6 +4,8 @@
 
 Sparsames Livebild von EZVIZ-Kameras in Home Assistant, besonders geeignet für Kameras mit Akku.
 
+> **Hinweis:** Diese Integration ist vibe coded. Sie ist ein schlankes Livebild für alle, die so etwas brauchen. Es ist ein kleines Hobbyprojekt, kein ausgereiftes Produkt. Issues und Pull Requests sind willkommen.
+
 Home Assistant macht hier fast nichts: Es liefert den EZVIZ-Webplayer aus und gibt der Karte beim Start ein Token. Das Video läuft **direkt von der EZVIZ-Cloud in den Browser**, der gerade zuschaut.
 
 | | EZVIZ Lite |

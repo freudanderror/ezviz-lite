@@ -4,6 +4,8 @@
 
 Lightweight live view for EZVIZ cameras in Home Assistant, especially well suited to battery-powered cameras.
 
+> **Heads-up:** This integration was vibe coded. It is a lightweight live view shared for everyone who needs one. It's a small hobby project, not a polished product. Issues and pull requests are welcome.
+
 Home Assistant does almost nothing here: it serves the EZVIZ web player and hands the card a token when a stream starts. The video goes **directly from the EZVIZ cloud to the browser** that is watching.
 
 | | EZVIZ Lite |

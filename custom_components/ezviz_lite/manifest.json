@@ -1,6 +1,7 @@
 {
   "domain": "ezviz_lite",
   "name": "EZVIZ Lite",
+  "categories": ["security_safety.cameras"],
   "codeowners": ["@freudanderror"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "websocket_api"],

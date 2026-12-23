@@ -1,96 +1,98 @@
 # EZVIZ Lite
 
-Sparsames Livebild von EZVIZ-Kameras in Home Assistant, besonders geeignet für Kameras mit Akku.
+**English** | [Deutsch](README.de.md)
 
-Home Assistant macht hier fast nichts: Es liefert den EZVIZ-Webplayer aus und gibt der Karte beim Start ein Token. Das Video läuft **direkt von der EZVIZ-Cloud in den Browser**, der gerade zuschaut.
+Lightweight live view for EZVIZ cameras in Home Assistant, especially well suited to battery-powered cameras.
+
+Home Assistant does almost nothing here: it serves the EZVIZ web player and hands the card a token when a stream starts. The video goes **directly from the EZVIZ cloud to the browser** that is watching.
 
 | | EZVIZ Lite |
 |---|---|
-| Entitäten | keine |
-| Anfragen an EZVIZ im Ruhezustand | **keine** (Token wird erst beim ersten Stream geholt und dann wiederverwendet) |
-| ffmpeg / Entschlüsselung auf dem HA-Server | nein |
-| Player im Browser | nur während des Streams; danach komplett entsorgt |
-| Stream endet | nach `max_seconds`, per Stopp, beim Verlassen der Ansicht oder wenn der Tab in den Hintergrund geht |
+| Entities | none |
+| Requests to EZVIZ while idle | **none** (the token is only fetched for the first stream and then reused) |
+| ffmpeg / decryption on the Home Assistant server | no |
+| Player in the browser | only while streaming; fully disposed of afterwards |
+| Stream ends | after `max_seconds`, when stopped, when leaving the view, or when the tab goes to the background |
 
-Abgeleitet von [ezviz-cloud-hass](https://github.com/bvis/ezviz-cloud-hass) (MIT), ohne Aufnahmen, Kamera-Entitäten und Server-Streaming.
+Derived from [ezviz-cloud-hass](https://github.com/bvis/ezviz-cloud-hass) (MIT), without recordings, camera entities or server-side streaming.
 
-## Voraussetzungen
+## Requirements
 
-- Ein Zugang zur **EZVIZ Open Platform** mit AppKey und AppSecret. Die Region muss zu deinem Entwicklerzugang passen.
-- Die Kamera ist im **selben EZVIZ-Konto** eingebunden.
-- Home Assistant 2025.1 oder neuer.
+- Access to the **EZVIZ Open Platform** with an AppKey and AppSecret. The region must match your developer account.
+- The camera is added to the **same EZVIZ account**.
+- Home Assistant 2025.1 or newer.
 
-## Installation über HACS
+## Installation via HACS
 
-1. HACS → ⋮ → *Benutzerdefinierte Repositories* → URL dieses Repos, Typ **Integration**.
-2. *EZVIZ Lite* installieren, Home Assistant neu starten.
-3. *Einstellungen → Geräte & Dienste → Integration hinzufügen → EZVIZ Lite*: Region, AppKey, AppSecret.
-4. Bei Kameras mit Bildverschlüsselung: *EZVIZ Lite → Konfigurieren*, Kamera wählen und **Verifizierungscode** eintragen (Code vom Geräteaufkleber oder das in der EZVIZ-App vergebene Verschlüsselungspasswort).
+1. HACS → ⋮ → *Custom repositories* → URL of this repository, type **Integration**.
+2. Install *EZVIZ Lite* and restart Home Assistant.
+3. *Settings → Devices & services → Add integration → EZVIZ Lite*: region, AppKey, AppSecret.
+4. For cameras with image encryption: *EZVIZ Lite → Configure*, select the camera and enter the **verification code** (the code on the device label, or the encryption password set in the EZVIZ app).
 
-Die Karte wird automatisch registriert. Eine Ressource von Hand anzulegen ist nicht nötig.
+The card is registered automatically. There is no need to add a resource by hand.
 
-## Karte
+## Card
 
 ```yaml
 type: custom:ezviz-lite-card
 serial: ABC123456
-title: Eingang
+title: Entrance
 max_seconds: 60
 ```
 
-| Option | Standard | Bedeutung |
+| Option | Default | Description |
 |---|---|---|
-| `serial` | – | Seriennummer (der Editor listet die Kameras des Kontos) |
-| `title` | – | Überschrift |
-| `channel` | `1` | Kanal |
-| `max_seconds` | `60` | Stream danach beenden (schont Akku-Kameras) |
-| `autostart` | `false` | Sofort starten, wenn die Ansicht geöffnet wird |
-| `trigger_entity` | – | Startet das Livebild, wenn diese Entität in `trigger_state` wechselt |
-| `trigger_state` | `on` | Auslösender Zustand |
+| `serial` | – | Serial number (the editor lists the cameras of the account) |
+| `title` | – | Heading |
+| `channel` | `1` | Channel |
+| `max_seconds` | `60` | End the stream after this time (saves battery) |
+| `autostart` | `false` | Start immediately when the view is opened |
+| `trigger_entity` | – | Starts the live view when this entity changes to `trigger_state` |
+| `trigger_state` | `on` | Triggering state |
 
-### Berechtigungen
+### Permissions
 
-Standardmäßig können nur Administratoren das Livebild starten, weil das Token die Kamera auch außerhalb von Home Assistant zugänglich macht. Unter *EZVIZ Lite → Konfigurieren → Livebild auch für Nicht-Administratoren* lässt sich das für alle Benutzer freischalten. Das Token gilt dann bis zu 7 Tage für alle Kameras des Kontos, also nur einschalten, wenn du allen Benutzern vertraust.
+By default only administrators can start the live view, because the token also gives access to the camera outside Home Assistant. *EZVIZ Lite → Configure → Live view for non-administrators too* enables it for all users. The token is then valid for up to 7 days for every camera of the account, so only enable this if you trust all users.
 
-## Livebild per Auslöser
+## Live view on a trigger
 
-Jede Entität kann das Livebild starten, zum Beispiel ein Binärsensor, ein Bewegungsmelder oder ein Helfer, den eine Automation setzt.
+Any entity can start the live view, for example a binary sensor, a motion detector or a helper set by an automation.
 
-**Karte, die auf einen Auslöser reagiert** (das Dashboard muss geöffnet sein):
+**Card that reacts to a trigger** (the dashboard must be open):
 
 ```yaml
 type: custom:ezviz-lite-card
 serial: ABC123456
-trigger_entity: binary_sensor.ausloeser
+trigger_entity: binary_sensor.trigger
 trigger_state: "on"
 ```
 
-**Benachrichtigung mit Link auf eine Ansicht**, die das Livebild beim Öffnen sofort startet (Karte dort mit `autostart: true`):
+**Notification with a link to a view** that starts the live view as soon as it opens (with `autostart: true` on the card there):
 
 ```yaml
-alias: Livebild bei Auslöser
+alias: Live view on trigger
 triggers:
   - trigger: state
-    entity_id: binary_sensor.ausloeser
+    entity_id: binary_sensor.trigger
     to: "on"
 actions:
-  - action: notify.mobile_app_<geraet>
+  - action: notify.mobile_app_<device>
     data:
-      title: Kamera
-      message: Livebild öffnen
+      title: Camera
+      message: Open live view
       data:
-        url: /<dashboard>/<ansicht>
+        url: /<dashboard>/<view>
 mode: single
 ```
 
-Die Karte startet nur bei einem **neuen** Wechsel in den Auslösezustand, nicht beim Laden der Seite, wenn die Entität schon in diesem Zustand ist.
+The card only starts on a **new** change to the triggering state, not when the page loads while the entity is already in that state.
 
-## Fehlersuche
+## Troubleshooting
 
-- **„Kein Video nach … s“**: Die Kamera schläft tief oder ist offline. In der EZVIZ-App prüfen. Akku-Kameras verweigern nach einem Stream manchmal für einige Minuten einen neuen.
-- **„Zu viele gleichzeitige Zuschauer“**: Andere offene Livebilder (z. B. in der EZVIZ-App) schließen.
-- **„Video ist verschlüsselt …“**: Code unter *Konfigurieren* prüfen; Groß- und Kleinschreibung zählt.
-- **„AppKey/AppSecret abgelehnt“**: Werte und Region prüfen.
+- **"No video after … s"**: The camera is in deep sleep or offline. Check it in the EZVIZ app. Battery-powered cameras sometimes refuse a new stream for a few minutes after the previous one.
+- **"Too many viewers at once"**: Close other open live views (e.g. in the EZVIZ app).
+- **"The video is encrypted …"**: Check the code under *Configure*; it is case-sensitive.
+- **"AppKey/AppSecret rejected"**: Check the values and the region.
 
 ## Tests
 
@@ -99,8 +101,8 @@ pip install pytest-homeassistant-custom-component home-assistant-frontend
 pytest tests
 ```
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE). Hinweise zu übernommenem Code und zum mitgelieferten Webplayer stehen in [NOTICE.md](NOTICE.md).
+MIT, see [LICENSE](LICENSE). Notes on derived code and the bundled web player are in [NOTICE.md](NOTICE.md).
 
-Inoffizielles Projekt, nicht mit EZVIZ verbunden. EZVIZ ist eine Marke des jeweiligen Inhabers.
+Unofficial project, not affiliated with EZVIZ. EZVIZ is a trademark of its respective owner.
